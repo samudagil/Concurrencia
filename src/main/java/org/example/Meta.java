@@ -4,23 +4,24 @@ public class Meta {
 
     private int posicion = 0;
 
-    public synchronized void llegarMeta(String nombre) {
-        synchronized (this) {
+    public int llegarMeta(String nombre) {
+        //synchronized (this) {
             int currentPosicion = posicion;
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            return;
+            return -1;
         }
         posicion = currentPosicion + 1;
 
-        System.out.println(nombre + " ha lleago en la posicicon " + posicion);
+        System.out.println(nombre + " ha llegado en la posicion " + posicion);
 
             if (posicion == 1) {
                 System.err.println("Ha ganado " + nombre);
             }
-        }
+       // }
+        return posicion;
     }
 
 }
